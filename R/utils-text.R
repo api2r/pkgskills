@@ -32,8 +32,8 @@
 #' @inheritParams .shared-params
 #' @param from (`integer(1)`) Starting position; only lines after `from` are
 #'   considered.
-#' @returns (`integer(1)`) Index of the last table row, or `integer(0)` if
-#'   none was found.
+#' @returns (`integer(1)`) Index of the last table row, or `integer(0)` if none
+#'   was found.
 #' @keywords internal
 .find_table_last_row_idx <- function(lines, from) {
   idx <- which(stringr::str_starts(lines, stringr::fixed("|")))
@@ -61,30 +61,24 @@
   lines[front_matter_lines]
 }
 
-#' Extract a scalar value from YAML front matter lines
+#' Find a scalar value in YAML front matter lines
 #'
 #' @param front_matter (`character`) Lines of YAML front matter.
-#' @param field (`character(1)`) Field name to extract.
-#' @param path (`character(1)`) File path, used only in error messages.
-#' @inheritParams .shared-params
-#' @returns (`character(1)`) The trimmed value for `field`.
+#' @param field (`character(1)`) Field name to find.
+#' @param nested (`logical(1)`) Whether to look for an indented field (one
+#'   nested under a parent key, like `metadata`) instead of a top-level field.
+#' @returns (`character(1)`) The trimmed value for `field`, or `NULL` if the
+#'   field is not present.
 #' @keywords internal
-.extract_yaml_scalar <- function(
-  front_matter,
-  field,
-  path,
-  call = caller_env()
-) {
-  pattern <- stringr::regex(paste0("^", field, ":"))
+.find_yaml_scalar <- function(front_matter, field, nested = FALSE) {
+  prefix <- if (nested) "^\\s+" else "^"
+  pattern <- stringr::regex(paste0(prefix, field, ":"))
   match <- stringr::str_subset(front_matter, pattern)
   if (!length(match)) {
-    .pkg_abort(
-      "No {.field {field}} field in front matter of {.file {path}}.",
-      paste0("no_", field),
-      call = call
-    )
+    return(NULL)
   }
-  stringr::str_remove(match[[1L]], pattern) |> trimws()
+  value <- stringr::str_remove(match[[1L]], pattern) |> trimws()
+  stringr::str_replace(value, "^(['\"])(.*)\\1$", "\\2")
 }
 
 #' Insert lines into a character vector after a given index

@@ -49,8 +49,8 @@ This call installs three things:
 2. **A GitHub Copilot workflow file** (via `use_github_copilot()`): a
    `copilot-setup-steps.yml` workflow so Copilot Coding Agent can work on your
    repository.
-3. **Seven skills** installed to `.github/skills/` by default:
-   `create-issue`, `document`, `github`, `implement-issue`, `r-code`,
+3. **Eight skills** installed to `.agents/skills/` by default:
+   `create-issue`, `document`, `github`, `implement-issue`, `news`, `r-code`,
    `search-code`, and `tdd-workflow`.
 
 The full signature is:
@@ -58,14 +58,14 @@ The full signature is:
 ```r
 pkgskills::use_ai(
   save_agent_as = "AGENTS.md",
-  target_skills_dir = ".github",
+  target_skills_dir = ".agents",
   use_skills_subdir = TRUE,
   overwrite = FALSE,
   open = rlang::is_interactive(),
   gh_token = gh::gh_token(),
   skills = c(
     "create-issue", "document", "github", "implement-issue",
-    "r-code", "search-code", "tdd-workflow"
+    "news", "r-code", "search-code", "tdd-workflow"
   )
 )
 ```
@@ -73,8 +73,37 @@ pkgskills::use_ai(
 Key parameters:
 
 - `skills`: subset the skills that get installed.
+- `target_skills_dir`: where skills are installed. The default, `.agents`, is
+  read by Posit Assistant, GitHub Copilot Cloud Agent, and most other agents.
 - `overwrite`: whether to overwrite existing files (default `FALSE`).
 - `open`: whether to open `AGENTS.md` for editing after installation.
+
+## Installing other skills
+
+`use_skill()` can install any skill that follows the Agent Skills specification,
+not just the ones that ship with pkgskills.
+The `source` can be a skill shipped by an installed R package (written as
+`"pkgname:skillname"`, including pkgskills itself), the path to a `SKILL.md`
+file (or the folder that contains it), or a URL:
+
+```r
+pkgskills::use_skill("pkgskills:r-code")
+pkgskills::use_skill("usethis:arg-checking")
+pkgskills::use_skill("path/to/my-skill")
+pkgskills::use_skill("https://github.com/owner/repo/blob/main/my-skill/SKILL.md")
+```
+
+The skill is registered in the `## Skills` table of `AGENTS.md`, using the
+`metadata: trigger:` field of its front matter (or its `description`, if there
+is no trigger).
+
+Packages can ship skills in their `inst/skills/` directory, either as
+`inst/skills/{skill}/SKILL.md` or as a single `inst/skills/{skill}.md` file.
+Skills from any source, such as the ones in usethis, may have incomplete front
+matter.
+`use_skill()` accepts them anyway, generates the missing `name`, `description`,
+and `metadata: trigger:` (from the folder or file name and the first heading),
+and tells you to edit the description and trigger.
 
 ## How skills work
 
@@ -90,10 +119,11 @@ By embedding these references into skills, pkgskills helps to ensure that agents
 
 ## The skills
 
-pkgskills ships seven skills:
+pkgskills ships eight skills:
 
 - **`create-issue`**: creates well-structured GitHub issues via the `gh` CLI and GraphQL API; enforces conventional-commit titles and a standardized body format.
 - **`implement-issue`**: end-to-end workflow for implementing a GitHub issue: fetch the issue, plan, write tests first, implement, document, run checks, and open a pull request.
+- **`news`**: writing concise, user-focused `NEWS.md` bullets, and deciding when to credit contributors.
 - **`r-code`**: opinionated guidance on R function design, error handling, and code patterns for package development. Draws on [Tidy design principles](https://design.tidyverse.org/) for API design decisions and the [Tidyverse style guide](https://style.tidyverse.org/) for code style.
 - **`tdd-workflow`**: test-driven development: write a failing test, implement to pass, refactor.
 - **`document`**: opinionated roxygen2 documentation standards, including shared-parameter setup via `@inheritParams`.
@@ -123,7 +153,7 @@ The `create-issue` skill structures issue bodies with these sections:
 
 ## What Copilot Coding Agent accomplished
 
-All development of pkgskills used Claude Sonnet 4.6 as the underlying model. GitHub Copilot Coding Agent was used for autonomous PR-based work, and Posit Assistant in RStudio (mostly with Claude Sonnet 4.6, sometimes with Claude Opus 4.6) was used for interactive, conversational development.
+All initial development of pkgskills used Claude Sonnet 4.6 as the underlying model. GitHub Copilot Coding Agent was used for autonomous PR-based work, and Posit Assistant in RStudio (mostly with Claude Sonnet 4.6, sometimes with Claude Opus 4.6) was used for interactive, conversational development.
 
 The following pull requests were implemented by GitHub Copilot Coding Agent (with varying levels of human involvement) as real-world evidence of what well-structured skills and issues enable:
 
@@ -146,6 +176,6 @@ These contributions validate that the workflow produces meaningful, mergeable co
 After setting up your coding agent, we encourage you to refine `AGENTS.md` and the skills to fit your style and philosophy.
 We've had a lot of success by using an agent to make such refinements, with prompts such as this:
 
-> The skill in @.github/skills/r-code/SKILL.md was written for a different R package. Using the code in @R and @tests/testthat, customize the skill to match this package's style and coding patterns.
+> The skill in @.agents/skills/r-code/SKILL.md was written for a different R package. Using the code in @R and @tests/testthat, customize the skill to match this package's style and coding patterns.
 
 If you find a particularly helpful refinement, we encourage you to submit it back to the pkgskills package!

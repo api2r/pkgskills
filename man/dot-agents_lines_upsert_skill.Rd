@@ -4,7 +4,13 @@
 \alias{.agents_lines_upsert_skill}
 \title{Compute updated AGENTS.md lines with a skill row upserted}
 \usage{
-.agents_lines_upsert_skill(path, trigger, save_as, call = caller_env())
+.agents_lines_upsert_skill(
+  path,
+  trigger,
+  save_as,
+  legacy_save_as = NULL,
+  call = caller_env()
+)
 }
 \arguments{
 \item{path}{(\code{character(1)}) Path to \code{AGENTS.md}.}
@@ -14,13 +20,16 @@
 \item{save_as}{(\code{character(1)}) Output file path, relative to the project
 root.}
 
+\item{legacy_save_as}{(\code{character(1)}) Project-relative path where older
+versions of pkgskills installed the skill
+(\code{.github/skills/{skill}/SKILL.md}), or \code{NULL} for none.}
+
 \item{call}{(\code{environment}) The caller environment for error messages.}
 }
 \value{
 (\code{character}) Updated lines.
 }
 \description{
-Reads \code{path} and validates inputs. Replaces the existing row for \code{save_as}
-if found; otherwise delegates to \code{.agents_lines_add_skill_row()}.
+Compute updated AGENTS.md lines with a skill row upserted
 }
 \keyword{internal}

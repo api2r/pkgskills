@@ -1,8 +1,8 @@
 #' Install the create-issue skill into a project
 #'
 #' Fetches repository metadata from GitHub and renders the `create-issue` skill
-#' template into the project. The installed skill teaches AI agents how to
-#' create well-structured GitHub issues for the package.
+#' into the project. The installed skill teaches AI agents how to create
+#' well-structured GitHub issues for the package.
 #'
 #' @inheritParams .shared-params
 #' @returns The path to the installed skill file, invisibly.
@@ -11,15 +11,16 @@
 #'
 #'   use_skill_create_issue()
 use_skill_create_issue <- function(
-  target_dir = ".github",
+  target_dir = ".agents",
   use_skills_subdir = TRUE,
   overwrite = FALSE,
   open = rlang::is_interactive(),
   gh_token = gh::gh_token()
 ) {
   data <- .get_create_issue_data(gh_token)
-  .use_skill(
-    "create-issue",
+  use_skill(
+    "pkgskills:create-issue",
+    source_type = "package",
     data = data,
     target_dir = target_dir,
     use_skills_subdir = use_skills_subdir,
@@ -147,8 +148,8 @@ use_skill_create_issue <- function(
 #' Fetch issue types defined for a GitHub repository
 #'
 #' @inheritParams .shared-params
-#' @returns (`list`) Issue type nodes, each with `id`, `name`, and
-#'   `description` fields.
+#' @returns (`list`) Issue type nodes, each with `id`, `name`, and `description`
+#'   fields.
 #' @keywords internal
 .fetch_repo_issue_types <- function(owner, repo, gh_token) {
   types_result <- .call_gh(

@@ -1,8 +1,7 @@
 #' Install the r-code skill into a project
 #'
-#' Installs the `r-code` skill template into the project and, if
-#' `R/aaa-conditions.R` does not already exist, creates a starter version
-#' from a built-in template.
+#' Installs the `r-code` skill into the project and, if `R/aaa-conditions.R`
+#' does not already exist, creates a starter version from a built-in template.
 #'
 #' @inheritParams .shared-params
 #' @returns The path to the installed skill file, invisibly.
@@ -11,14 +10,15 @@
 #'
 #'   use_skill_r_code()
 use_skill_r_code <- function(
-  target_dir = ".github",
+  target_dir = ".agents",
   use_skills_subdir = TRUE,
   overwrite = FALSE,
   open = rlang::is_interactive()
 ) {
   .use_conditions(overwrite, open)
-  invisible(.use_skill(
-    "r-code",
+  invisible(use_skill(
+    "pkgskills:r-code",
+    source_type = "package",
     target_dir = target_dir,
     use_skills_subdir = use_skills_subdir,
     overwrite = overwrite,

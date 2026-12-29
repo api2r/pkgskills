@@ -13,8 +13,8 @@
 considered.}
 }
 \value{
-(\code{integer(1)}) Index of the last table row, or \code{integer(0)} if
-none was found.
+(\code{integer(1)}) Index of the last table row, or \code{integer(0)} if none
+was found.
 }
 \description{
 Returns the last index of the first contiguous block of \code{|}-starting lines

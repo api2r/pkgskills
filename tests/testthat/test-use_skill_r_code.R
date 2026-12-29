@@ -2,7 +2,7 @@ test_that("use_skill_r_code() installs skill at correct path (#19)", {
   proj_dir <- local_pkg()
   suppressMessages(use_skill_r_code(open = FALSE))
   expect_true(
-    fs::file_exists(fs::path(proj_dir, ".github/skills/r-code/SKILL.md"))
+    fs::file_exists(fs::path(proj_dir, ".agents/skills/r-code/SKILL.md"))
   )
 })
 
@@ -12,7 +12,7 @@ test_that("use_skill_r_code() returns path invisibly (#19)", {
   expect_false(result$visible)
   expect_equal(
     fs::path_real(result$value),
-    fs::path_real(fs::path(proj_dir, ".github/skills/r-code/SKILL.md"))
+    fs::path_real(fs::path(proj_dir, ".agents/skills/r-code/SKILL.md"))
   )
 })
 
@@ -21,7 +21,7 @@ test_that("use_skill_r_code() emits messages (#19, #81)", {
   stbl::expect_pkg_message_snapshot(
     {
       expect_message(
-        use_skill_r_code(open = FALSE),
+        use_skill_r_code(overwrite = TRUE, open = FALSE),
         class = "pkgskills-message-ai_implementation-skill"
       )
     },

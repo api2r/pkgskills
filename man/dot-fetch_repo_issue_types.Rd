@@ -15,8 +15,8 @@
 \code{gh::gh_token()}.}
 }
 \value{
-(\code{list}) Issue type nodes, each with \code{id}, \code{name}, and
-\code{description} fields.
+(\code{list}) Issue type nodes, each with \code{id}, \code{name}, and \code{description}
+fields.
 }
 \description{
 Fetch issue types defined for a GitHub repository

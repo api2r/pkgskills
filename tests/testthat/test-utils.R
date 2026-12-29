@@ -22,7 +22,8 @@ test_that(".use_template() errors on non-logical open (#2)", {
   stbl::expect_pkg_error_classes(
     .use_template("AGENTS.md", "AGENTS.md", open = "yes"),
     "stbl",
-    "incompatible_type"
+    "incompatible_values",
+    "logical"
   )
 })
 
@@ -37,7 +38,8 @@ test_that(".use_template_as_is() errors on non-logical open (#44)", {
   stbl::expect_pkg_error_classes(
     .use_template_as_is("AGENTS.md", "AGENTS.md", open = "yes"),
     "stbl",
-    "incompatible_type"
+    "incompatible_values",
+    "logical"
   )
 })
 

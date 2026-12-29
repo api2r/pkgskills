@@ -5,7 +5,7 @@
 \title{Install the tdd-workflow skill into a project}
 \usage{
 use_skill_tdd_workflow(
-  target_dir = ".github",
+  target_dir = ".agents",
   use_skills_subdir = TRUE,
   overwrite = FALSE,
   open = rlang::is_interactive()
@@ -13,11 +13,12 @@ use_skill_tdd_workflow(
 }
 \arguments{
 \item{target_dir}{(\code{character(1)}) Directory where the skill will be
-installed, relative to the project root. Defaults to \code{".github"}.}
+installed, relative to the project root. Defaults to \code{".agents"}. Use
+\code{".github"} if you rely on a tool that only reads \code{.github/skills}.}
 
 \item{use_skills_subdir}{(\code{logical(1)}) Whether to place the skill folder
 under a \code{skills} subdirectory of \code{target_dir}. Defaults to \code{TRUE},
-producing \code{.github/skills/{skill}/SKILL.md}.}
+producing \code{.agents/skills/{skill}/SKILL.md}.}
 
 \item{overwrite}{(\code{logical(1)}) Whether to overwrite existing file(s).
 Defaults to \code{FALSE}.}

@@ -1,6 +1,6 @@
 #' Install the document skill into a project
 #'
-#' Installs the `document` skill template into the project and, if
+#' Installs the `document` skill into the project and, if
 #' `R/aaa-shared_params.R` does not already exist, creates a starter version
 #' from a built-in template.
 #'
@@ -11,13 +11,14 @@
 #'
 #'   use_skill_document()
 use_skill_document <- function(
-  target_dir = ".github",
+  target_dir = ".agents",
   use_skills_subdir = TRUE,
   overwrite = FALSE,
   open = rlang::is_interactive()
 ) {
-  skill_path <- .use_skill(
-    "document",
+  skill_path <- use_skill(
+    "pkgskills:document",
+    source_type = "package",
     target_dir = target_dir,
     use_skills_subdir = use_skills_subdir,
     overwrite = overwrite,

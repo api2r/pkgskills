@@ -6,13 +6,13 @@
 \usage{
 use_ai(
   save_agent_as = "AGENTS.md",
-  target_skills_dir = ".github",
+  target_skills_dir = ".agents",
   use_skills_subdir = TRUE,
   overwrite = FALSE,
   open = rlang::is_interactive(),
   gh_token = gh::gh_token(),
   allowlist = default_allowlist(),
-  skills = c("create-issue", "document", "github", "implement-issue", "r-code",
+  skills = c("create-issue", "document", "github", "implement-issue", "news", "r-code",
     "search-code", "tdd-workflow")
 )
 }
@@ -21,11 +21,17 @@ use_ai(
 to the project root. Passed to \code{\link[=use_agent]{use_agent()}} as \code{save_as}.}
 
 \item{target_skills_dir}{(\code{character(1)}) Directory where skills will be
-installed. Passed to all \verb{use_skill_*()} functions as \code{target_dir}.}
+installed. Passed to all \verb{use_skill_*()} functions as \code{target_dir}.
+Defaults to \code{".agents"}, which is read by Posit Assistant and other agents
+that follow the \href{https://agentskills.io/specification}{Agent Skills specification}. Use \code{".github"} if
+you rely on a tool that only reads \code{.github/skills} (for example, GitHub's
+documentation suggests that Copilot code review on GitHub.com may). Skills
+previously installed to \code{.github/skills} are detected, and you will be
+prompted to remove them.}
 
 \item{use_skills_subdir}{(\code{logical(1)}) Whether to place the skill folder
 under a \code{skills} subdirectory of \code{target_dir}. Defaults to \code{TRUE},
-producing \code{.github/skills/{skill}/SKILL.md}.}
+producing \code{.agents/skills/{skill}/SKILL.md}.}
 
 \item{overwrite}{(\code{logical(1)}) Whether to overwrite existing file(s).
 Defaults to \code{FALSE}.}
@@ -46,12 +52,12 @@ for none.}
 \value{
 A named list of paths returned by each wrapped function, invisibly.
 Names match the function name that produced each path (e.g.
-\code{list(use_agent = ..., use_github_copilot = ..., use_skill_create_issue = ..., ...)}). Skills not selected are omitted.
+\code{list(use_agent = ..., use_github_copilot = ..., use_skill_create_issue = ..., ...)}).
+Skills not selected are omitted.
 }
 \description{
-Calls \code{\link[=use_agent]{use_agent()}} and \code{\link[=use_github_copilot]{use_github_copilot()}} unconditionally, then
-installs each skill in \code{skills}. Returns a named list of all paths
-invisibly.
+Calls \code{\link[=use_agent]{use_agent()}} and \code{\link[=use_github_copilot]{use_github_copilot()}} unconditionally, then installs
+each skill in \code{skills}. Returns a named list of all paths invisibly.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}

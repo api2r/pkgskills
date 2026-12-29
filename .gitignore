@@ -6,6 +6,7 @@
 .quarto
 docs
 .positai
+.posit
 conversation-export.json
 _problems/
 inst/doc

@@ -44,9 +44,13 @@ This installs:
   layout, standard workflow, and available skills.
 - **A GitHub Copilot workflow** — so Copilot Coding Agent can work on
   your repository.
-- **Seven skills** in `.github/skills/` — opinionated guidance for
-  creating issues, implementing issues, writing R code, test-driven
-  development, documenting functions, code search, and GitHub CLI usage.
+- **Eight skills** in `.agents/skills/` — opinionated guidance for
+  creating issues, implementing issues, writing news bullets, writing R
+  code, test-driven development, documenting functions, code search, and
+  GitHub CLI usage.
+
+You can also install skills from other R packages, local files, or URLs
+with `use_skill()`, for example `use_skill("usethis:arg-checking")`.
 
 See `vignette("pkgskills")` for a full walkthrough.
 

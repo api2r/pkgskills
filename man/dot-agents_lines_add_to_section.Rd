@@ -18,7 +18,6 @@
 (\code{character}) Updated lines.
 }
 \description{
-Inserts a new table if none exists in the section; otherwise appends the
-row to the existing table.
+Add a skill row to an existing ## Skills section
 }
 \keyword{internal}
