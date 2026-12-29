@@ -1,0 +1,29 @@
+# Add a skill row to an existing \## Skills section
+
+Add a skill row to an existing \## Skills section
+
+## Usage
+
+``` r
+.agents_lines_add_to_section(lines, section_idx, new_row)
+```
+
+## Arguments
+
+- lines:
+
+  (`character`) Lines of a file, as returned by
+  [`readLines()`](https://rdrr.io/r/base/readLines.html).
+
+- section_idx:
+
+  (`integer(1)`) Index of the `## Skills` heading line.
+
+- new_row:
+
+  (`character(1)`) A pre-built skill row string, as produced by
+  [`.make_skill_row()`](https://pkgskills.api2r.org/reference/dot-make_skill_row.md).
+
+## Value
+
+(`character`) Updated lines.
