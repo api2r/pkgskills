@@ -14,3 +14,5 @@
 ^\.vscode$
 ^AGENTS\.md$
 ^conversation-export\.json$
+^\.posit$
+^\.agents$

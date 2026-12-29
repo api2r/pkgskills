@@ -7,12 +7,16 @@ export(use_ai)
 export(use_github_copilot)
 export(use_github_copilot_code_review)
 export(use_github_copilot_whitelist)
+export(use_skill)
 export(use_skill_create_issue)
 export(use_skill_document)
 export(use_skill_github)
 export(use_skill_implement_issue)
+export(use_skill_news)
 export(use_skill_r_code)
 export(use_skill_search_code)
 export(use_skill_tdd_workflow)
-importFrom(rlang,caller_arg)
-importFrom(rlang,caller_env)
+importFrom(rlang,
+  caller_arg,
+  caller_env
+)

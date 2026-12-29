@@ -6,22 +6,22 @@
 \usage{
 .path_skill_save_as(
   skill,
-  target_dir = ".github",
+  target_dir = ".agents",
   use_skills_subdir = TRUE,
   call = caller_env()
 )
 }
 \arguments{
-\item{skill}{(\code{character(1)}) Skill name. A folder name under
-\verb{inst/templates/skills/}, e.g. \code{"create-issue"}. Determines the template
-path and the install subdirectory.}
+\item{skill}{(\code{character(1)}) Skill name, e.g. \code{"create-issue"}. Determines
+the install subdirectory.}
 
 \item{target_dir}{(\code{character(1)}) Directory where the skill will be
-installed, relative to the project root. Defaults to \code{".github"}.}
+installed, relative to the project root. Defaults to \code{".agents"}. Use
+\code{".github"} if you rely on a tool that only reads \code{.github/skills}.}
 
 \item{use_skills_subdir}{(\code{logical(1)}) Whether to place the skill folder
 under a \code{skills} subdirectory of \code{target_dir}. Defaults to \code{TRUE},
-producing \code{.github/skills/{skill}/SKILL.md}.}
+producing \code{.agents/skills/{skill}/SKILL.md}.}
 
 \item{call}{(\code{environment}) The caller environment for error messages.}
 }

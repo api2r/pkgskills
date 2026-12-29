@@ -21,6 +21,7 @@ test_that("use_ai() returns a named list with all function names (#28)", {
       "use_skill_document",
       "use_skill_github",
       "use_skill_implement_issue",
+      "use_skill_news",
       "use_skill_r_code",
       "use_skill_search_code",
       "use_skill_tdd_workflow"
@@ -74,15 +75,15 @@ test_that("use_ai() creates selected skill files (#28)", {
   )))
   expect_true(fs::file_exists(fs::path(
     proj_dir,
-    ".github/skills/r-code/SKILL.md"
+    ".agents/skills/r-code/SKILL.md"
   )))
   expect_true(fs::file_exists(fs::path(
     proj_dir,
-    ".github/skills/tdd-workflow/SKILL.md"
+    ".agents/skills/tdd-workflow/SKILL.md"
   )))
   expect_false(fs::file_exists(fs::path(
     proj_dir,
-    ".github/skills/github/SKILL.md"
+    ".agents/skills/github/SKILL.md"
   )))
 })
 
@@ -153,7 +154,7 @@ test_that("use_ai() passes gh_token to use_skill_create_issue() (#28)", {
       gh_token
     ) {
       expect_equal(gh_token, "test-token")
-      invisible(usethis::proj_path(".github/skills/create-issue/SKILL.md"))
+      invisible(usethis::proj_path(".agents/skills/create-issue/SKILL.md"))
     }
   )
   suppressWarnings(suppressMessages(use_ai(

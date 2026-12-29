@@ -3,7 +3,7 @@ test_that("use_skill_tdd_workflow() creates skill file at correct path (#11)", {
   suppressMessages(use_skill_tdd_workflow(open = FALSE))
   expect_true(
     fs::file_exists(
-      fs::path(proj_dir, ".github/skills/tdd-workflow/SKILL.md")
+      fs::path(proj_dir, ".agents/skills/tdd-workflow/SKILL.md")
     )
   )
 })
@@ -14,7 +14,7 @@ test_that("use_skill_tdd_workflow() returns path invisibly (#11)", {
   expect_false(result$visible)
   expect_equal(
     fs::path_real(result$value),
-    fs::path_real(fs::path(proj_dir, ".github/skills/tdd-workflow/SKILL.md"))
+    fs::path_real(fs::path(proj_dir, ".agents/skills/tdd-workflow/SKILL.md"))
   )
 })
 
@@ -28,7 +28,7 @@ test_that("use_skill_tdd_workflow() renders package name into skill file (#11)",
   )
   suppressMessages(use_skill_tdd_workflow(open = FALSE))
   content <- readLines(
-    fs::path(proj_dir, ".github/skills/tdd-workflow/SKILL.md")
+    fs::path(proj_dir, ".agents/skills/tdd-workflow/SKILL.md")
   )
   expect_true(any(grepl("coolpkg", content)))
   expect_false(any(grepl("\\{\\{\\{package\\}\\}\\}", content)))
@@ -39,7 +39,7 @@ test_that("use_skill_tdd_workflow() emits messages (#11, #52, #97)", {
   stbl::expect_pkg_message_snapshot(
     {
       expect_message(
-        use_skill_tdd_workflow(open = FALSE),
+        use_skill_tdd_workflow(overwrite = TRUE, open = FALSE),
         class = "pkgskills-message-ai_implementation-skill"
       )
     },

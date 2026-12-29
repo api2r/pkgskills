@@ -19,6 +19,10 @@ of R and GitHub domains.}
 \item{gh_token}{(\code{character(1)}) A GitHub personal access token. Defaults to
 \code{gh::gh_token()}.}
 
+\item{legacy_save_as}{(\code{character(1)}) Project-relative path where older
+versions of pkgskills installed the skill
+(\code{.github/skills/{skill}/SKILL.md}), or \code{NULL} for none.}
+
 \item{lines}{(\code{character}) Lines of a file, as returned by \code{\link[=readLines]{readLines()}}.}
 
 \item{new_row}{(\code{character(1)}) A pre-built skill row string, as produced by
@@ -36,18 +40,18 @@ Defaults to \code{FALSE}.}
 \item{save_as}{(\code{character(1)}) Output file path, relative to the project
 root.}
 
-\item{skill}{(\code{character(1)}) Skill name. A folder name under
-\verb{inst/templates/skills/}, e.g. \code{"create-issue"}. Determines the template
-path and the install subdirectory.}
+\item{skill}{(\code{character(1)}) Skill name, e.g. \code{"create-issue"}. Determines
+the install subdirectory.}
 
 \item{target_dir}{(\code{character(1)}) Directory where the skill will be
-installed, relative to the project root. Defaults to \code{".github"}.}
+installed, relative to the project root. Defaults to \code{".agents"}. Use
+\code{".github"} if you rely on a tool that only reads \code{.github/skills}.}
 
 \item{trigger}{(\code{character(1)}) Trigger phrase for the skill.}
 
 \item{use_skills_subdir}{(\code{logical(1)}) Whether to place the skill folder
 under a \code{skills} subdirectory of \code{target_dir}. Defaults to \code{TRUE},
-producing \code{.github/skills/{skill}/SKILL.md}.}
+producing \code{.agents/skills/{skill}/SKILL.md}.}
 
 \item{x_arg}{(\code{character(1)}) Argument name for \code{x}, used in error messages.}
 }

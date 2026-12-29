@@ -14,7 +14,8 @@ test_that("use_skill_create_issue() errors on non-logical overwrite (#6)", {
   stbl::expect_pkg_error_classes(
     use_skill_create_issue(overwrite = "yes", open = FALSE),
     "stbl",
-    "incompatible_type"
+    "incompatible_values",
+    "logical"
   )
 })
 
@@ -190,7 +191,7 @@ test_that("use_skill_create_issue() errors when BugReports is not a GitHub URL (
   )
 })
 
-test_that("use_skill_create_issue() passes correct data to .use_skill() (#6)", {
+test_that("use_skill_create_issue() passes correct data to use_skill() (#6)", {
   local_pkg()
   local_gh_mock(
     issue_types = list(
@@ -199,7 +200,7 @@ test_that("use_skill_create_issue() passes correct data to .use_skill() (#6)", {
     repo_id = "R_myid"
   )
   local_mocked_bindings(
-    .use_skill = function(skill, data, ...) {
+    use_skill = function(source, data, ...) {
       expect_equal(data$owner, "myorg")
       expect_equal(data$repo, "mypkg")
       expect_equal(data$repo_id, "R_myid")
@@ -208,7 +209,7 @@ test_that("use_skill_create_issue() passes correct data to .use_skill() (#6)", {
         data$update_time,
         "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2} UTC$"
       )
-      invisible(usethis::proj_path(".github/skills/create-issue/SKILL.md"))
+      invisible(usethis::proj_path(".agents/skills/create-issue/SKILL.md"))
     }
   )
   suppressMessages(use_skill_create_issue(open = FALSE))

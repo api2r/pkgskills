@@ -39,7 +39,9 @@ test_that("use_agent() emits an informational message after writing (#2, #81)", 
   local_pkg()
   stbl::expect_pkg_message_snapshot(
     {
-      use_agent(open = FALSE)
+      # The snapshot helper evaluates this expression twice (class check, then
+      # snapshot), so the second run would otherwise hit the file_exists error.
+      use_agent(overwrite = TRUE, open = FALSE)
     },
     "pkgskills",
     "ai_implementation",

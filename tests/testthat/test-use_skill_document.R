@@ -2,7 +2,7 @@ test_that("use_skill_document() installs skill at correct path (#9)", {
   proj_dir <- local_pkg()
   suppressMessages(use_skill_document(open = FALSE))
   expect_true(
-    fs::file_exists(fs::path(proj_dir, ".github/skills/document/SKILL.md"))
+    fs::file_exists(fs::path(proj_dir, ".agents/skills/document/SKILL.md"))
   )
 })
 
@@ -34,7 +34,7 @@ test_that("use_skill_document() emits message when aaa-shared_params.R is create
   stbl::expect_pkg_message_snapshot(
     {
       expect_message(
-        use_skill_document(open = FALSE),
+        use_skill_document(overwrite = TRUE, open = FALSE),
         class = "pkgskills-message-ai_implementation-skill"
       )
     },

@@ -16,7 +16,6 @@
 (\code{character}) Updated lines.
 }
 \description{
-Appends a new \verb{## Skills} section if none exists; otherwise delegates to
-\code{\link[=.agents_lines_add_to_section]{.agents_lines_add_to_section()}}.
+Add a new skill row to AGENTS.md lines
 }
 \keyword{internal}

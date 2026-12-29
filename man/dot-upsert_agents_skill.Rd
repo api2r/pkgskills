@@ -4,13 +4,22 @@
 \alias{.upsert_agents_skill}
 \title{Upsert a skill row in the ## Skills table of AGENTS.md}
 \usage{
-.upsert_agents_skill(trigger, save_as, call = caller_env())
+.upsert_agents_skill(
+  trigger,
+  save_as,
+  legacy_save_as = NULL,
+  call = caller_env()
+)
 }
 \arguments{
 \item{trigger}{(\code{character(1)}) Trigger phrase for the skill.}
 
 \item{save_as}{(\code{character(1)}) Output file path, relative to the project
 root.}
+
+\item{legacy_save_as}{(\code{character(1)}) Project-relative path where older
+versions of pkgskills installed the skill
+(\code{.github/skills/{skill}/SKILL.md}), or \code{NULL} for none.}
 
 \item{call}{(\code{environment}) The caller environment for error messages.}
 }

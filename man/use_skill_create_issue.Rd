@@ -5,7 +5,7 @@
 \title{Install the create-issue skill into a project}
 \usage{
 use_skill_create_issue(
-  target_dir = ".github",
+  target_dir = ".agents",
   use_skills_subdir = TRUE,
   overwrite = FALSE,
   open = rlang::is_interactive(),
@@ -14,11 +14,12 @@ use_skill_create_issue(
 }
 \arguments{
 \item{target_dir}{(\code{character(1)}) Directory where the skill will be
-installed, relative to the project root. Defaults to \code{".github"}.}
+installed, relative to the project root. Defaults to \code{".agents"}. Use
+\code{".github"} if you rely on a tool that only reads \code{.github/skills}.}
 
 \item{use_skills_subdir}{(\code{logical(1)}) Whether to place the skill folder
 under a \code{skills} subdirectory of \code{target_dir}. Defaults to \code{TRUE},
-producing \code{.github/skills/{skill}/SKILL.md}.}
+producing \code{.agents/skills/{skill}/SKILL.md}.}
 
 \item{overwrite}{(\code{logical(1)}) Whether to overwrite existing file(s).
 Defaults to \code{FALSE}.}
@@ -33,8 +34,8 @@ The path to the installed skill file, invisibly.
 }
 \description{
 Fetches repository metadata from GitHub and renders the \code{create-issue} skill
-template into the project. The installed skill teaches AI agents how to
-create well-structured GitHub issues for the package.
+into the project. The installed skill teaches AI agents how to create
+well-structured GitHub issues for the package.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}

@@ -63,24 +63,28 @@ test_that(".parse_yaml_front_matter() errors when only one delimiter found (#noi
   )
 })
 
-test_that(".extract_yaml_scalar() returns trimmed value for existing field (#noissue)", {
+test_that(".find_yaml_scalar() returns trimmed value for existing field (#101)", {
   front_matter <- c("name: my-skill", "trigger: do the thing")
-  result <- .extract_yaml_scalar(front_matter, "trigger", "test.md")
-  expect_identical(result, "do the thing")
+  expect_identical(.find_yaml_scalar(front_matter, "trigger"), "do the thing")
 })
 
-test_that(".extract_yaml_scalar() trims leading whitespace from value (#noissue)", {
-  front_matter <- c("trigger:   spaced value  ")
-  result <- .extract_yaml_scalar(front_matter, "trigger", "test.md")
-  expect_identical(result, "spaced value")
+test_that(".find_yaml_scalar() trims whitespace from value (#101)", {
+  expect_identical(
+    .find_yaml_scalar(c("trigger:   spaced value  "), "trigger"),
+    "spaced value"
+  )
 })
 
-test_that(".extract_yaml_scalar() errors when field not found (#noissue)", {
-  front_matter <- c("name: my-skill")
-  stbl::expect_pkg_error_snapshot(
-    .extract_yaml_scalar(front_matter, "trigger", "test.md"),
-    "pkgskills",
-    "no_trigger"
+test_that(".find_yaml_scalar() returns NULL when field not found (#101)", {
+  expect_null(.find_yaml_scalar(c("name: my-skill"), "trigger"))
+})
+
+test_that(".find_yaml_scalar() finds nested fields only when asked (#101)", {
+  front_matter <- c("metadata:", "  trigger: \"quoted value\"")
+  expect_null(.find_yaml_scalar(front_matter, "trigger"))
+  expect_identical(
+    .find_yaml_scalar(front_matter, "trigger", nested = TRUE),
+    "quoted value"
   )
 })
 

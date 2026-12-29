@@ -9,7 +9,7 @@
 #'
 #'   use_skill_tdd_workflow()
 use_skill_tdd_workflow <- function(
-  target_dir = ".github",
+  target_dir = ".agents",
   use_skills_subdir = TRUE,
   overwrite = FALSE,
   open = rlang::is_interactive()
@@ -24,8 +24,9 @@ use_skill_tdd_workflow <- function(
   usethis::use_package("stbl", min_version = "0.3.0.9000")
   usethis::use_testthat()
   .use_conditions_tests(overwrite, open)
-  invisible(.use_skill(
-    "tdd-workflow",
+  invisible(use_skill(
+    "pkgskills:tdd-workflow",
+    source_type = "package",
     data = list(package = pkg_name),
     target_dir = target_dir,
     use_skills_subdir = use_skills_subdir,

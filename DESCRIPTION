@@ -11,7 +11,7 @@ URL: https://github.com/api2r/pkgskills,
     https://api2r.github.io/pkgskills/
 BugReports: https://github.com/api2r/pkgskills/issues
 Depends: 
-    R (>= 4.1.0)
+    R (>= 4.4.0)
 Imports:
     desc,
     fs,
@@ -20,9 +20,10 @@ Imports:
     glue,
     purrr,
     rlang,
-    stbl (>= 0.3.0.9000),
+    stbl (>= 0.6.0.9008),
     stringr,
-    usethis
+    usethis,
+    whisker
 Suggests:
     astgrepr,
     callr,
@@ -39,4 +40,4 @@ Config/testthat/edition: 3
 Encoding: UTF-8
 Language: en-US
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.2
