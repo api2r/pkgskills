@@ -61,7 +61,7 @@
 <code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/test.html" class="external-link">test</a></span><span class="op">(</span>reporter <span class="op">=</span> <span class="st">"check"</span><span class="op">)</span></span>
 <span><span class="va">covr_res</span> <span class="op">&lt;-</span> <span class="fu">devtools</span><span class="fu">:::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/test.html" class="external-link">test_coverage_active_file</a></span><span class="op">(</span><span class="st">"R/file_name.R"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/which.html" class="external-link">which</a></span><span class="op">(</span><span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map_int</a></span><span class="op">(</span><span class="va">covr_res</span>, <span class="st">"value"</span><span class="op">)</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
-<p>Run <code>air format .</code>, then once before wrapping up: <code>devtools::check(error_on = "warning")</code>. Resolve warnings, errors, and NOTEs.</p>
+<p>Run <code>air format .</code>, then once before wrapping up: <code>devtools::check(error_on = "warning")</code> (as a separate call, so the full check doesn’t run if there are test failures). Resolve warnings, errors, and NOTEs.</p>
 </li>
 <li><p><strong>News</strong> — update <code>NEWS.md</code> (→ news skill). Add a bullet at the top of the dev section: user-facing, one line, function name first, ending with <code>(#N).</code>; never guess an issue number.</p></li>
 </ol><hr></div>
@@ -82,13 +82,13 @@
 <td>@.agents/skills/tdd-workflow/SKILL.md</td>
 </tr><tr><td>document functions</td>
 <td>@.agents/skills/document/SKILL.md</td>
-</tr><tr><td>update NEWS.md</td>
+</tr><tr><td>add a NEWS bullet / update NEWS.md</td>
 <td>@.agents/skills/news/SKILL.md</td>
 </tr></tbody></table><hr></div>
 <div class="section level2">
 <h2 id="general">General<a class="anchor" aria-label="anchor" href="#general"></a></h2>
 <ul><li>R console: use <code>--quiet --vanilla</code>.</li>
-<li>Always run <code>air format .</code> after generating R code.</li>
+<li>Always run <code>air format .</code> after generating or editing R code.</li>
 <li>Comments explain <em>why</em>, not <em>what</em>.</li>
 <li>Do not remove comments ending in <code>----</code> (RStudio document outline markers) or <code># nocov</code> comments (code coverage exclusions).</li>
 <li>Use sentence case for headings and US English.</li>
