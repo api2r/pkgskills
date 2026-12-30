@@ -120,14 +120,14 @@ expect_identical(x, y)                    # exact match
 
 ### Conditions
 
-**Errors thrown by this package** (via `.pkg_abort()`) should always be tested
-with `stbl::expect_pkg_error_snapshot()`, which captures both the error class
-hierarchy and the user-facing message in one snapshot:
+**Errors thrown by this package** (via `.pkg_abort()`) should be tested at least
+once with `stbl::expect_pkg_error_snapshot()`, which captures both the error
+class hierarchy and the user-facing message in one snapshot:
 
 ```r
-test_that("process_data() errors on empty input (#42)", {
+test_that("process_data() errors on null input (#42)", {
   stbl::expect_pkg_error_snapshot(
-    process_data(data.frame()),
+    process_data(NULL),
     "pkgskills",
     "empty_input"
   )
@@ -136,6 +136,20 @@ test_that("process_data() errors on empty input (#42)", {
 
 Pass `transform = .transform_path(path)` to scrub volatile values (e.g. temp
 paths) from the snapshot before comparison.
+
+**Class-only checks** are appropriate when the message text is already locked
+down elsewhere. Use `stbl::expect_pkg_error_classes()` to assert only the class
+hierarchy:
+
+```r
+test_that("process_data() errors on length-0 input (#42)", {
+  stbl::expect_pkg_error_classes(
+    process_data(data.frame()),
+    "pkgskills",
+    "empty_input"
+  )
+})
+```
 
 **Warnings thrown by this package** (via `.pkg_warn()`) should be tested with
 `stbl::expect_pkg_warning_snapshot()`:
@@ -150,6 +164,9 @@ test_that("process_data() warns on dropped rows (#42)", {
 })
 ```
 
+**Class-only checks** (with `stbl::expect_pkg_warning_classes()`) are
+appropriate when the message text is already locked down elsewhere.
+
 **Messages thrown by this package** (via `.pkg_inform()`) should be tested with
 `stbl::expect_pkg_message_snapshot()`:
 
@@ -163,31 +180,34 @@ test_that("process_data() informs on defaults used (#42)", {
 })
 ```
 
+**Class-only checks** (with `stbl::expect_pkg_message_classes()`) are
+appropriate when the message text is already locked down elsewhere.
+
 **Errors thrown by `stbl`** (via `stbl::to_*()` / `stbl::stabilize_*()`)
 should be tested with `stbl::expect_pkg_error_classes()`. Since the message
 text is controlled by `stbl`, only the class hierarchy needs to be asserted:
+
+```r
+test_that("process_data() errors on NULL page_size (#43)", {
+  stbl::expect_pkg_error_classes(
+    process_data(sample_data, page_size = NULL),
+    "stbl",
+    "bad_null"
+  )
+})
+```
+
+For **composite** stbl error classes (where the class name contains dashes,
+e.g. `stbl-error-incompatible_values-integer`), pass each dash-separated
+component as a separate argument. Underscores within a component are kept as-is:
 
 ```r
 test_that("process_data() errors on non-integer page_size (#43)", {
   stbl::expect_pkg_error_classes(
     process_data(sample_data, page_size = "abc"),
     "stbl",
-    "incompatible_type"
-  )
-})
-```
-
-For **composite** stbl error classes (where the class name contains dashes,
-e.g. `stbl-error-coerce-character`), pass each dash-separated component as a
-separate argument. Underscores within a component are kept as-is:
-
-```r
-test_that("process_data() errors on non-coercible input (#43)", {
-  stbl::expect_pkg_error_classes(
-    process_data(sample_data, value = list(bad = "input")),
-    "stbl",
-    "coerce",
-    "character"
+    "incompatible_values",
+    "integer"
   )
 })
 ```

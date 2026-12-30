@@ -76,13 +76,14 @@ When a parameter takes one of a fixed set of values, document them with a bullet
 
 ## Returns
 
-Use `@returns` (not `@return`). Include a type or types:
+Use `@returns` (not `@return`). Include a type or types when it's informative:
 
 ```r
 #' @returns (`tibble`) A summary tibble.
 #' @returns (`logical(1)`) `TRUE` if `x` is a valid record.
 #' @returns (`tibble` or `list`) Either a tibble or a list, depending on the input.
 #' @returns (`NULL`, invisibly) Called for warning side effect.
+#' @returns The input `x` unchanged, invisibly. (No type is needed when the return is identical to or otherwise based on an input.)
 ```
 
 **Structured returns with columns:**

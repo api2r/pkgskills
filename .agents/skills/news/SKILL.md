@@ -2,7 +2,7 @@
 name: news
 description: Write or update NEWS.md bullets for an R package. Use when adding a changelog entry, cleaning up NEWS.md, or deciding whether to credit a contributor.
 metadata:
-  trigger: "update NEWS.md"
+  trigger: "add a NEWS bullet / update NEWS.md"
 ---
 
 # Write NEWS bullets
