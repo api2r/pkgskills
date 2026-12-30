@@ -44,7 +44,7 @@ fetch_records(fp, ps, ow)
 
 ## Coding style
 
-- Always run `air format .` after generating code.
+- Always run `air format .` after generating or editing code.
 - Use the base pipe operator (`|>`) not the magrittr pipe (`%>%`).
 - Use `\() ...` for single-line anonymous functions. For all other cases, use `function() {...}`.
 
@@ -134,10 +134,10 @@ summarize_data <- function(x) {
 
 ## Input validation
 
-Use `stbl::to_*()` and `stbl::stabilize_*()` to validate parameters. These functions coerce when safe and fail with clear error messages when not.
+Use `stbl::to_*()` and `stbl::stabilize_*()` to validate parameters. These functions convert when safe and fail with clear error messages when not.
 
-- **`to_*()`** — simple type coercion. Use when you need to ensure a parameter is the right type but don't need additional constraints.
-- **`stabilize_*()`** — coercion plus content validation (regex, ranges, etc.). Use when simple type coercion isn't enough.
+- **`to_*()`** — simple type conversion. Use when you need to ensure a parameter is the right type but don't need additional constraints.
+- **`stabilize_*()`** — conversion plus content validation (regex, ranges, etc.). Use when simple type conversion isn't enough.
 
 **Validate in the function that uses the parameter**, not in a caller that passes it through. This preserves R's lazy evaluation — if a parameter is never used on a code path, it is never evaluated or validated.
 
